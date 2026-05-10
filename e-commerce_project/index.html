@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Creative Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <h2>Creative Cart</h2>
+
+        <input type="text" id="search" placeholder="Search products...">
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cart.html">Cart 🛒</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <div class="hero">
+        <h1>Joe Art & Technology Store</h1>
+        <p>Best Art and Digital Products</p>
+    </div>
+
+    <!-- CATEGORY BUTTONS -->
+
+    <div class="categories">
+        <button onclick="filterCategory('all')">All</button>
+        <button onclick="filterCategory('art')">Art Supplies</button>
+        <button onclick="filterCategory('gaming')">Gaming</button>
+        <button onclick="filterCategory('digital')">Digital</button>
+    </div>
+
+    <h3 class="cart-count">
+        Cart Items: <span id="cartCount">0</span>
+    </h3>
+
+    <!-- PRODUCTS -->
+
+    <div id="products" class="products"></div>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 Creative Cart</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

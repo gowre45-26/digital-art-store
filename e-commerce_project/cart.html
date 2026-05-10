@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+<body>
+
+<h1>Your Cart 🛒</h1>
+<div id="cartItems"></div>
+
+<script>
+const products = [
+ { id: 1, name: "postercolours", price: 999, image:"image/postal.jpg" },
+ { id: 2, name: "Sketch book", price: 1199, image: "image/book.jpeg" },
+ { id: 3, name: "brushes", price: 699, image: "image/brush.jpeg" },
+ { id: 4, name: "canvas", price: 399, image: "image/mark.jpeg" },
+ { id: 5, name: "alcoholic markers", price: 1599, image: "image/alc.jpeg" },
+ { id: 6, name: "camera", price: 74999, image: "image/cam.jpeg" },
+ { id: 7, name: "mac book14", price: 199999, image: "image/mac.jpeg"},
+ { id: 8, name: "iphone14", price: 44999, image: "image/i14.jpeg"},
+ { id: 9, name: "gaming_headphones", price: 1999, image: "image/speed.jpeg"},
+ { id: 10, name: "ps5", price: 54999, image: "image/ps.jpeg"},
+
+
+
+
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartDiv = document.getElementById("cartItems");
+
+let total = 0;
+
+if (cart.length === 0) {
+    cartDiv.innerHTML = "<p>Cart is empty</p>";
+} else {
+    cart.forEach((item, index) => {
+        let product = products.find(p => p.id === item.id);
+        let quantity = item.qty || 1;
+
+        let itemTotal = product.price * quantity;  
+               total += itemTotal;
+
+        let div = document.createElement("div");
+        div.innerHTML = `
+            <img src="${product.image}" width="80">
+            <p>${product.name}</p>
+            <p>₹${product.price} x ${item.qty}</p>
+            <p>Total: ₹${itemTotal}</p>
+            <button onclick="removeItem(${index})">Remove</button>
+        `;
+        cartDiv.appendChild(div);
+    });
+
+    let totalDiv = document.createElement("h3");
+    totalDiv.innerText = "Total: ₹" + total;
+    cartDiv.appendChild(totalDiv);
+
+    cartDiv.innerHTML += `
+        <br>
+        <button onclick="clearCart()">Clear Cart</button>
+        <button onclick="checkout()">Checkout</button>
+    `;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+
+function clearCart() {
+    localStorage.removeItem("cart");
+    location.reload();
+}
+
+function checkout() {
+    alert("Order placed successfully!");
+    localStorage.removeItem("cart");
+    location.reload();
+}
+</script>
+
+</body>
+</html>
